@@ -1,0 +1,181 @@
+# Zangeki no Reginleiv: ReSlashed
+
+<a href="https://recomplauncher.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
+
+A static recompilation of Sandlot's 2010 Wii game **Zangeki no Reginleiv** (known in English
+through the *Blades of Reginleiv* fan translation) for Windows PC. The game's PowerPC program is
+translated from your own disc into C and compiled into a native Windows program, with pictures up
+to 4K, a steady 60 frames a second, gamepad and keyboard-and-mouse controls built for how the game
+plays, and real Wii Remotes through a Mayflash DolphinBar.
+
+> **Status: playable.** Missions play with a gamepad and with keyboard and mouse, and the big battles
+> (mission 33 among them) hold a steady 60 fps. Real Wii Remotes through a DolphinBar are supported
+> but haven't been tried on real hardware yet. See *Known limits*.
+
+**This project contains no game data.** You need your own disc image of Zangeki no Reginleiv (the
+Japanese disc, RZNJ01; the English fan translation works too). See [NOTICE.md](NOTICE.md).
+
+## What you'll need
+
+- Windows 10 or 11, 64-bit
+- A processor with AVX2 (Intel Haswell or AMD Zen and newer) and a graphics card with Vulkan 1.1
+- Your disc image (`.iso`, `.rvz` or `.wbfs`)
+- [Python 3](https://www.python.org/downloads/) (tick "Add python.exe to PATH" when installing).
+  `Build Reginleiv.bat` installs it for you if it's missing.
+- About 25 GB free while it builds
+
+That's all. The compiler (MSYS2's clang and the libraries, about 1.5 GB) downloads by itself into
+the project's `deps` folder the first time, with no administrator rights and nothing installed on
+Windows. If you already have MSYS2 in `C:\msys64` with the CLANG64 packages, that one is used.
+
+## Quick start
+
+1. Download **`Zangeki-no-Reginleiv-ReSlashed-v…-Windows-x64.zip`** from
+   [Releases](https://github.com/LUCKYnWILD/Zangeki-no-Reginleiv-ReSlashed/releases/latest) and extract it
+   into a folder.
+2. Put your disc image in that folder (or choose it when asked), then double-click **`Reginleiv.exe`**
+   (or **`Build Reginleiv.bat`**; both do the same).
+3. After the build, **`Reginleiv.exe`** starts the game. So does **`Zangeki no Reginleiv.exe`** in the
+   **`Zangeki no Reginleiv`** folder, which is the whole game: it can be moved anywhere and doesn't need
+   the build's tools.
+
+What happens:
+
+- **Takes the game from your disc image.** Your file is only read, never changed or moved.
+- **Downloads the compiler** the first time.
+- **Translates the game's program into C, compiles it and puts the game together.** The first build
+  takes a while; later builds only redo what changed.
+
+Run `Build Reginleiv.bat` again after playing and press Enter when it asks: it rebuilds faster code
+from what you played. If something goes wrong, the window stays open and `build-log.txt` says why.
+
+## Play with RecompLauncher
+
+This project works with [RecompLauncher](https://recomplauncher.com): the release zip carries a
+`recomplauncher.json`, so the launcher can install the game, set it up from your own disc image and
+keep it up to date.
+
+1. Install it from RecompLauncher and pick your disc image when it asks. The file is only read.
+2. Wait while it builds the game on your PC (Python 3 is needed; the compiler downloads by itself).
+   It takes a while the first time; updates build again from what the first build kept, without
+   asking for the disc.
+3. Press Play.
+
+Your settings and saves are kept in the game's `recompdata\game` folder, and RecompLauncher backs them
+up. More in [docs/recomplauncher.md](docs/recomplauncher.md).
+
+## Controls
+
+The port plays the game as a Classic Controller, with the cursor and the sword slashes worked out
+for a stick or a mouse. A Wii Remote keeps the game's own controls.
+
+| | Gamepad (Xbox names) | Keyboard and mouse |
+|---|---|---|
+| Move | Left stick | W A S D |
+| Aim the cursor (the view turns at the screen's edges) | Right stick | Mouse |
+| Slash | Hold RT and swing the right stick | Hold the left button and flick the mouse |
+| Guard | LB | Right button |
+| Dodge | RB (with a direction, or a step back) | Shift |
+| Jump, and back in the game's menus | B | Space |
+| Choose in the game's menus | A | E or Enter |
+| Change weapon | LT | Q or the mouse wheel |
+| + / − | Menu / View | Tab / Backspace |
+| D-pad | D-pad | Arrow keys |
+
+Swings go across the place you aim at and reach the whole screen, so back-and-forth swings chain
+the combo and its big final slash. Clicking the sticks gives the Classic Controller's L and ZL. A
+gamepad and the keyboard can be used together. Click in the game to hand it the mouse; the menu
+gives it back.
+
+### Wii Remote with a Mayflash DolphinBar (W010)
+
+1. Press MODE on the bar until the light by **4** is lit.
+2. Pair the remote once: press SYNC on the bar, then the red SYNC button in the remote's battery bay.
+3. Close Dolphin and Steam, which can take hold of the remote.
+4. Start the game and press a button on the remote. It can also join while the game runs.
+
+MotionPlus, Nunchuk, pointer, rumble and speaker go straight to the game's own code. The settings
+menu's Wii Remote page shows what the remote's camera sees, for finding a good place for the bar.
+
+## Settings
+
+Press **F1** or **Esc** in the game, or View and Menu of a gamepad together. The game waits while the
+menu is open. Alt+Enter or F11 switches full screen; F12 saves a screenshot.
+
+| Page | Settings |
+|---|---|
+| Picture | Resolution (480p to 4K), edge smoothing, texture sharpness, full screen, frame rate counter |
+| Gamepad | Aim speed, aim response, stick dead zone, invert up/down, gyro aiming and speed (PlayStation and Switch controllers), rumble |
+| Wii Remote | Pointer speed, pointer steadying, DolphinBar position, the remote's speaker |
+| Keyboard | Mouse speed, and the list of keys |
+| Other | Controls (automatic, Wii Remote, gamepad, keyboard and mouse), problem finding |
+| Quit | Closes the game |
+
+They're kept in `settings.ini` in the game's folder, and saves in its `saves` folder. Messages go to
+`log.txt` there.
+
+### Bringing your own save
+
+Your save from a Wii or from Dolphin can carry on here. Close the game, then drag the save onto
+**`Import Save.bat`** (or double-click it and choose the file):
+
+- **From a Wii:** in Wii Options, Data Management, Save Data, Wii, copy Zangeki no Reginleiv's save to
+  an SD card. It's `private\wii\title\RZNJ\data.bin` on the card.
+- **From Dolphin:** right-click the game, Export Wii Save, which makes a `data.bin`; or take
+  `savedata.dat` from `Dolphin Emulator\Wii\title\00010000\525a4e4a\data`.
+
+The save the game has now is copied to `save backups` in the game's folder first, so nothing is
+lost. It works for a game set up by RecompLauncher too: the `Import Save.bat` in the game's install
+folder puts the save in `recompdata\game`.
+
+## How it works
+
+The port is built on [wii-recomp](https://github.com/Zontex/wii-recomp), which translates a Wii
+game's PowerPC program into C ahead of time (static recompilation) and runs it on a native model of
+the console: graphics through Vulkan, sound, the disc, saves, Bluetooth and the Wii Remote. Code the
+translation didn't find ahead of time runs through an interpreter and is noted, so the next build
+compiles it too. wii-recomp's own README is [README-wii-recomp.md](README-wii-recomp.md).
+
+Changes for this game:
+
+- pictures up to 4K, with anisotropic filtering and edge smoothing
+- a steadier 60 frames a second in large battles: a model's strips decoded and drawn together, and
+  the console's paired-single instructions done inline
+- a fix for frames that run just past the screen's retrace, which otherwise held the game at 30
+- the cursor and the sword slashes worked out by the port for gamepads and the mouse
+  (`recomp/runtime/aim.c`, `recomp/runtime/kbm.c`)
+- real Wii Remotes on Windows (`recomp/runtime/remote_link_win.c`)
+- full screen as a borderless window, so Alt+Tab works
+- a settings menu in the game, and a game folder to play from
+- the build script, the launcher and RecompLauncher support
+
+## What's in the project
+
+| Folder / file | What it is |
+|---|---|
+| `recomp/translate/` | The PowerPC to C translator |
+| `recomp/runtime/` | The console: CPU helpers, graphics, sound, disc, input, the port's menu and controls |
+| `recomp/tools/` | Disc extraction, the build (`add_game.py`) and other tools |
+| `reginleiv/` | This game's build steps (`setup.py`), save importer, launcher, control presets and release script |
+| `Reginleiv.exe`, `Build Reginleiv.bat` | The launcher and the build (also used by RecompLauncher) |
+| `Import Save.bat` | Brings in your save from a Wii or Dolphin (`reginleiv/import_save.py`) |
+| `recomplauncher.json` | RecompLauncher support |
+| `docs/`, `test/` | wii-recomp's documentation and tests |
+
+## Known limits
+
+- Windows only for now.
+- Wii Remotes through a DolphinBar haven't been tried on real hardware yet.
+- Bows and magic were tried briefly with the gamepad and mouse aiming; two players haven't been tried.
+- Online mode isn't available.
+
+## Contributing
+
+Issues and pull requests are welcome. Please never attach disc images, saves or anything made from
+the game.
+
+## Licence and credits
+
+GPL-3.0-or-later, like wii-recomp: see [LICENSE](LICENSE). Built on
+[Zontex/wii-recomp](https://github.com/Zontex/wii-recomp) at commit b4ffa87. Credits for wii-recomp
+and the parts it uses are in [CREDITS.md](CREDITS.md); this port's are in [NOTICE.md](NOTICE.md).

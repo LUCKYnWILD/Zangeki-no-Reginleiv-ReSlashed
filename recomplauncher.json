@@ -1,0 +1,59 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "repo": "LUCKYnWILD/Zangeki-no-Reginleiv-ReSlashed",
+  "name": "Zangeki no Reginleiv: ReSlashed",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your Zangeki no Reginleiv Wii disc image (the Japanese disc, RZNJ01; the English fan translation works too).",
+      "help": "An .iso, .rvz or .wbfs made from your own disc. It's only read, never changed or moved.",
+      "formats": [{ "type": "file", "extensions": ["iso", "rvz", "wbfs", "gcz", "wia", "ciso"] }],
+      "check": { "ids": ["RZN"] }
+    }
+  ],
+  "start": {
+    "program": ["Reginleiv.exe"],
+    "args": ["--data={data}"]
+  },
+  "prepare": {
+    "program": ["Reginleiv.exe"],
+    "args": ["--prepare", "--game={input:game}", "--data={data}"],
+    "label": "Building the game from your disc",
+    "done": ["{data}/game/Zangeki no Reginleiv.exe", "{data}/game/build.ok"],
+    "keeps_copy": true
+  },
+  "saves": [
+    "{data}/game/saves",
+    "{data}/game/settings.ini"
+  ],
+  "folders": {
+    "game": [{ "path": "{data}/game" }],
+    "logs": [{ "path": "{data}/game" }]
+  },
+  "actions": [
+    {
+      "id": "files",
+      "label": "Open Game Folder",
+      "help": "settings.ini (picture, controls, Wii Remote) and log.txt are here. Every setting can also be changed in the game with F1 or Esc.",
+      "open": "game"
+    }
+  ],
+  "exit_codes": {
+    "3": "The game hasn't been set up yet. Press Set Up Again on its page and pick your Zangeki no Reginleiv disc image."
+  },
+  "system": {
+    "windows": {
+      "version": "10",
+      "graphics": { "vulkan": "1.1" },
+      "minimum": {
+        "os": "Windows 10 or 11, 64-bit",
+        "cpu": "A processor with AVX2 (Intel Haswell or AMD Zen and newer)",
+        "cpu_features": ["avx2"],
+        "gpu": "A graphics card with Vulkan 1.1",
+        "storage": "About 25 GB free while it builds (the build, the compiler and the game)"
+      }
+    },
+    "notes": "Setting the game up builds it on your PC from your disc, which takes a while the first time. It needs Python 3; the compiler (MSYS2's clang, about 1.5 GB) downloads by itself into the game's folder."
+  }
+}
