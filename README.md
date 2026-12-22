@@ -15,6 +15,20 @@ plays, and real Wii Remotes through a Mayflash DolphinBar.
 **This project contains no game data.** You need your own disc image of Zangeki no Reginleiv (the
 Japanese disc, RZNJ01; the English fan translation works too). See [NOTICE.md](NOTICE.md).
 
+## Screenshots
+
+<p align="center"><img src="docs/screenshots/TitleScreen.jpg" alt="Title screen" width="720"></p>
+
+<p align="center">
+<img src="docs/screenshots/Menu.jpg" alt="Weaponry menu" width="32%">
+<img src="docs/screenshots/Giant.jpg" alt="Fighting a giant" width="32%">
+<img src="docs/screenshots/Battlefield.jpg" alt="A battlefield of giants" width="32%">
+</p>
+
+Screenshots of the game running in this port at 4K. Zangeki no Reginleiv and its artwork are the
+property of Nintendo and Sandlot; they're shown here only to illustrate the project, which includes
+none of the game's data.
+
 ## What you'll need
 
 - Windows 10 or 11, 64-bit
