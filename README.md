@@ -4,12 +4,12 @@
 
 A static recompilation of Sandlot's 2010 Wii game **Zangeki no Reginleiv** (known in English
 through the *Blades of Reginleiv* fan translation) for Windows PC. The game's PowerPC program is
-translated from your own disc into C and compiled into a native Windows program, with pictures up
-to 4K, a steady 60 frames a second, gamepad and keyboard-and-mouse controls built for how the game
-plays, and real Wii Remotes through a Mayflash DolphinBar.
+translated from your own disc into C and compiled into a native Windows program, with resolution options up
+to 4K, steady 60 fps (frames per second) gameplay, gamepad and keyboard-and-mouse controls built for how the game
+plays, and real Wii Remote (Wiimote) functionality through a Mayflash DolphinBar.
 
-> **Status: playable.** Missions play with a gamepad, with keyboard and mouse, and with a real Wii
-> Remote through a Mayflash DolphinBar, and the big battles (mission 33 among them) hold a steady 60 fps.
+> **Status: playable.** Missions play and have been tested with a gamepad, keyboard and mouse, and with a real Wii
+> Remote through a Mayflash DolphinBar. The big battles (mission 33 among them) hold a steady 60 fps with occasional small dips.
 
 **This project contains no game data.** You need your own disc image of Zangeki no Reginleiv (the
 Japanese disc, RZNJ01; the English fan translation works too). See [NOTICE.md](NOTICE.md).
@@ -104,10 +104,9 @@ for a stick or a mouse. A Wii Remote keeps the game's own controls.
 | + / − | Menu / View | Tab / Backspace |
 | D-pad | D-pad | Arrow keys |
 
-Swings go across the place you aim at and reach the whole screen, so back-and-forth swings chain
-the combo and its big final slash. Clicking the sticks gives the Classic Controller's L and ZL. A
-gamepad and the keyboard can be used together. Click in the game to hand it the mouse; the menu
-gives it back.
+Swings/attacks go across the entire area you aim at and reach the whole screen, so back-and-forth swings chain
+the combo meter into a big final slash. The game prefers slower, more methodical slashes, sometimes slower the better
+rather than really fast swipes, but fast swipes work as well. A gamepad and the keyboard/mouse can be used together.
 
 ### Wii Remote with a Mayflash DolphinBar (W010)
 
