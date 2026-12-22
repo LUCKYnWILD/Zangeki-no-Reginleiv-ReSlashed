@@ -1,6 +1,6 @@
 # Zangeki no Reginleiv: ReSlashed
 
-<a href="https://recomplauncher.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
+<a href="https://recomplauncher.com/game/zangeki-no-reginleiv-reslashed"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
 
 A static recompilation of Sandlot's 2010 Wii game **Zangeki no Reginleiv** (known in English
 through the *Blades of Reginleiv* fan translation) for Windows PC. The game's PowerPC program is
@@ -73,7 +73,7 @@ from what you played. If something goes wrong, the window stays open and `build-
 
 ## Play with RecompLauncher
 
-This project works with [RecompLauncher](https://recomplauncher.com): the release zip carries a
+This project works with [RecompLauncher](https://recomplauncher.com/game/zangeki-no-reginleiv-reslashed): the release zip carries a
 `recomplauncher.json`, so the launcher can install the game, set it up from your own disc image and
 keep it up to date.
 
