@@ -30,7 +30,7 @@ none of the game's data.
 
 ## Video demonstration
 
-<p align="center"><a href="https://youtu.be/cLGrchUYibQ"><img src="https://img.youtube.com/vi/cLGrchUYibQ/hqdefault.jpg" alt="Zangeki no Reginleiv: ReSlashed, mission 33 at 4K 60 fps (YouTube)" width="720"></a></p>
+<p align="center"><a href="https://youtu.be/cLGrchUYibQ"><img src="docs/screenshots/VideoThumbnail.jpg" alt="Zangeki no Reginleiv: ReSlashed, mission 33 at 4K 60 fps (YouTube)" width="720"></a></p>
 
 <p align="center"><a href="https://youtu.be/cLGrchUYibQ">Watch on YouTube</a></p>
 
