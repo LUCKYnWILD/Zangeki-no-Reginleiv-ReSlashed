@@ -28,6 +28,15 @@ Screenshots of the game running in this port at 4K. Zangeki no Reginleiv and its
 property of Nintendo and Sandlot; they're shown here only to illustrate the project, which includes
 none of the game's data.
 
+## Video demonstration
+
+<p align="center"><a href="https://youtu.be/cLGrchUYibQ"><img src="https://img.youtube.com/vi/cLGrchUYibQ/hqdefault.jpg" alt="Zangeki no Reginleiv: ReSlashed, mission 33 at 4K 60 fps (YouTube)" width="720"></a></p>
+
+<p align="center"><a href="https://youtu.be/cLGrchUYibQ">Watch on YouTube</a></p>
+
+Gameplay recorded on my PC (AMD Ryzen 7 9800X3D and NVIDIA GeForce RTX 5080) at 4K and 60 fps,
+playing mission 33 through to completion with a standard gamepad.
+
 ## What you'll need
 
 - Windows 10 or 11, 64-bit
