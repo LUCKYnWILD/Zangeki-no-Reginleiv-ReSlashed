@@ -93,7 +93,7 @@ for a stick or a mouse. A Wii Remote keeps the game's own controls.
 
 | | Gamepad (Xbox names) | Keyboard and mouse |
 |---|---|---|
-| Move | Left stick | W A S D |
+| Move, and move the pointer in the game's menus | Left stick | W A S D, or the mouse for the pointer |
 | Aim the cursor (the view turns at the screen's edges) | Right stick | Mouse |
 | Slash | Hold RT and swing the right stick | Hold the left button and flick the mouse |
 | Guard | LB | Right button |
@@ -107,6 +107,12 @@ for a stick or a mouse. A Wii Remote keeps the game's own controls.
 Swings/attacks go across the entire area you aim at and reach the whole screen, so back-and-forth swings chain
 the combo meter into a big final slash. The game prefers slower, more methodical slashes, sometimes slower the better
 rather than really fast swipes, but fast swipes work as well. A gamepad and the keyboard/mouse can be used together.
+
+With the mouse, a flick with the left button held sweeps the blade from the cursor to the edge of the
+screen, and the cursor stays where the slash ended, so flicking back and forth slashes across the
+whole screen. In the game's menus (the title screen, Story Mode, loading and saving, the base menu)
+the mouse moves the gold pointer; point at something and press E or Enter to choose it. Mouse speed
+on the settings menu's Keyboard page sets how fast both move.
 
 ### Wii Remote with a Mayflash DolphinBar (W010)
 
@@ -123,8 +129,8 @@ menu's Wii Remote page shows what the remote's camera sees, for finding a good p
 
 ## Settings
 
-Press **F1** or **Esc** in the game, or View and Menu of a gamepad together. The game waits while the
-menu is open. Alt+Enter or F11 switches full screen; F12 saves a screenshot.
+Press **F1** or **Esc** in the game, or View and Menu of a gamepad together. The settings menu fills
+most of the screen, and the game waits while it's open. Alt+Enter or F11 switches full screen; F12 saves a screenshot.
 
 | Page | Settings |
 |---|---|
@@ -133,10 +139,27 @@ menu is open. Alt+Enter or F11 switches full screen; F12 saves a screenshot.
 | Wii Remote | Pointer speed, pointer steadying, DolphinBar position, the remote's speaker |
 | Keyboard | Mouse speed, and the list of keys |
 | Other | Controls (automatic, Wii Remote, gamepad, keyboard and mouse), problem finding |
+| Cheats | Crystals fly to you, Frey can equip 3 weapons, money, dash speed (see below) |
 | Quit | Closes the game |
 
 They're kept in `settings.ini` in the game's folder, and saves in its `saves` folder. Messages go to
 `log.txt` there.
+
+### Cheats
+
+The menu's **Cheats** page turns these on and off as you play. They're Gecko codes from
+[GameHacking.org](https://gamehacking.org/game/133868), built into the port, since a recompiled
+game can't take Gecko codes the way a Wii or Dolphin does:
+
+| Cheat | What it does | Code by |
+|---|---|---|
+| Crystals fly to you | Crystals fly toward the player | [Y.S.](https://gamehacking.org/hackers/Y.S.) |
+| Frey can equip 3 weapons | Frey takes a third weapon into battle | [Y.S.](https://gamehacking.org/hackers/Y.S.) |
+| Money | Keeps your money at 90,000 while it's on | [savage](https://gamehacking.org/hackers/savage) |
+| Dash speed | Dashes go much faster | [ZiT](https://gamehacking.org/hackers/ZiT) |
+
+They're all off to start with. Money and weapons you get with cheats on stay in your save when
+you save.
 
 ### Bringing your own save
 
@@ -170,7 +193,9 @@ Changes for this game:
   (`recomp/runtime/aim.c`, `recomp/runtime/kbm.c`)
 - real Wii Remotes on Windows (`recomp/runtime/remote_link_win.c`)
 - full screen as a borderless window, so Alt+Tab works
-- a settings menu in the game, and a game folder to play from
+- a settings menu in the game that fills most of the screen, and a game folder to play from
+- the mouse moving the pointer in the game's menus (`recomp/runtime/aim.c`, `menu_cursor`)
+- a Cheats page, its Gecko codes built into the translated code (`WII_RECOMP_EMIT_PATCH`)
 - the build script, the launcher and RecompLauncher support
 
 ## What's in the project
