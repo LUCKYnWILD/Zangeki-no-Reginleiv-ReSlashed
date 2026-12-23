@@ -139,7 +139,7 @@ most of the screen, and the game waits while it's open. Alt+Enter or F11 switche
 | Wii Remote | Pointer speed, pointer steadying, DolphinBar position, the remote's speaker |
 | Keyboard | Mouse speed, and the list of keys |
 | Other | Controls (automatic, Wii Remote, gamepad, keyboard and mouse), problem finding |
-| Cheats | Crystals fly to you, Frey can equip 3 weapons, money, dash speed (see below) |
+| Cheats | Crystals, 3 weapons, money, dash speed, all weapons, all stones, unlimited MP, max HP (see below) |
 | Quit | Closes the game |
 
 They're kept in `settings.ini` in the game's folder, and saves in its `saves` folder. Messages go to
@@ -147,9 +147,10 @@ They're kept in `settings.ini` in the game's folder, and saves in its `saves` fo
 
 ### Cheats
 
-The menu's **Cheats** page turns these on and off as you play. They're Gecko codes from
-[GameHacking.org](https://gamehacking.org/game/133868), built into the port, since a recompiled
-game can't take Gecko codes the way a Wii or Dolphin does:
+The menu's **Cheats** page turns these on and off as you play. They're Gecko and Ocarina codes from
+[GameHacking.org](https://gamehacking.org/game/133868) and
+[GameFAQs](https://gamefaqs.gamespot.com/boards/954376-zangeki-no-reginleiv/53505878), built into the
+port, since a recompiled game can't take codes the way a Wii or Dolphin does:
 
 | Cheat | What it does | Code by |
 |---|---|---|
@@ -157,9 +158,13 @@ game can't take Gecko codes the way a Wii or Dolphin does:
 | Frey can equip 3 weapons | Frey takes a third weapon into battle | [Y.S.](https://gamehacking.org/hackers/Y.S.) |
 | Money | Keeps your money at 90,000 while it's on | [savage](https://gamehacking.org/hackers/savage) |
 | Dash speed | Dashes go much faster | [ZiT](https://gamehacking.org/hackers/ZiT) |
+| All 384 weapons | Every weapon is yours | conbinboy |
+| All stones 9,999,999 | Keeps every kind of stone at 9,999,999 while it's on | conbinboy |
+| Unlimited MP | Magic never runs out | conbinboy |
+| Max HP 10,000 | Stamina goes up to 10,000 the next time the game raises it | conbinboy |
 
-They're all off to start with. Money and weapons you get with cheats on stay in your save when
-you save.
+They're all off to start with. Money, stones, weapons and stamina you get with cheats on stay in
+your save when you save. With both Money and All stones on, All stones wins.
 
 ### Bringing your own save
 
