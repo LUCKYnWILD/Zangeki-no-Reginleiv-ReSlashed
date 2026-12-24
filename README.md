@@ -97,9 +97,10 @@ for a stick or a mouse. A Wii Remote keeps the game's own controls.
 | Aim the cursor (the view turns at the screen's edges) | Right stick | Mouse |
 | Slash | Hold RT and swing the right stick | Hold the left button and flick the mouse |
 | Guard | LB | Right button |
-| Dodge | RB (with a direction, or a step back) | Shift |
-| Jump, and back in the game's menus | B | Space |
+| Jump | A (or a click of the left stick) | Space |
+| Dodge | B, or RB (with a direction, or a step back) | Shift |
 | Choose in the game's menus | A | E or Enter |
+| Back in the game's menus | B | Space |
 | Change weapon | LT | Q or the mouse wheel |
 | + / − | Menu / View | Tab / Backspace |
 | D-pad | D-pad | Arrow keys |
@@ -107,6 +108,10 @@ for a stick or a mouse. A Wii Remote keeps the game's own controls.
 Swings/attacks go across the entire area you aim at and reach the whole screen, so back-and-forth swings chain
 the combo meter into a big final slash. The game prefers slower, more methodical slashes, sometimes slower the better
 rather than really fast swipes, but fast swipes work as well. A gamepad and the keyboard/mouse can be used together.
+
+On the battlefield, A on the gamepad and Space on the keyboard jump, like the Nunchuk's C on a Wii
+Remote. A only jumps there, so slashing is RT's alone; in the game's menus, its pause menu and its
+messages, A still chooses and Space still goes back. E and Enter choose in menus too, and only there.
 
 With the mouse, a flick with the left button held sweeps the blade from the cursor to the edge of the
 screen, and the cursor stays where the slash ended, so flicking back and forth slashes across the
@@ -200,6 +205,8 @@ Changes for this game:
 - full screen as a borderless window, so Alt+Tab works
 - a settings menu in the game that fills most of the screen, and a game folder to play from
 - the mouse moving the pointer in the game's menus (`recomp/runtime/aim.c`, `menu_cursor`)
+- a jump on the gamepad's A and the keyboard's Space: the game's own question "is jump pressed?"
+  gets the port's answer too (`recomp/runtime/aim.c`, `aim_jump_answer`)
 - a Cheats page, its Gecko codes built into the translated code (`WII_RECOMP_EMIT_PATCH`)
 - the build script, the launcher and RecompLauncher support
 
