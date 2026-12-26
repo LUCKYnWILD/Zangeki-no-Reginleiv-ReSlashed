@@ -86,6 +86,22 @@ keep it up to date.
 Your settings and saves are kept in the game's `recompdata\game` folder, and RecompLauncher backs them
 up. More in [docs/recomplauncher.md](docs/recomplauncher.md).
 
+## Updating
+
+**With RecompLauncher:** it finds new releases by itself. Update the game there, and it builds the
+new version from what the first build kept, without asking for the disc again.
+
+**By hand:**
+
+1. Download the latest **`Zangeki-no-Reginleiv-ReSlashed-v…-Windows-x64.zip`** from
+   [Releases](https://github.com/LUCKYnWILD/Zangeki-no-Reginleiv-ReSlashed/releases/latest).
+2. Extract it into the folder you already play from, and choose to **replace/overwrite** the files that
+   are already there.
+3. Double-click **`Reginleiv.exe`**. It sees the new version and builds the game again; this is quicker
+   than the first build.
+
+Your disc image, saves and settings aren't in the zip, so overwriting the files leaves them as they are.
+
 ## Controls
 
 The port plays the game as a Classic Controller, with the cursor and the sword slashes worked out
